@@ -1,1 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seamless Pattern Mockup Prompt Studio</title>
+<style>
+  :root { --ink:#26312b; --muted:#69756d; --line:#dfe5df; --paper:#fbfcfa; --accent:#526d56; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f1f4f0; color:var(--ink); font:15px/1.5 Arial,sans-serif; }
+  .wrap { max-width:1100px; margin:32px auto; padding:0 18px 48px; }
+  header { margin-bottom:22px; }
+  h1 { margin:0 0 6px; font-size:clamp(25px,4vw,36px); letter-spacing:-.7px; }
+  .sub { margin:0; color:var(--muted); }
+  .card { background:white; border:1px solid var(--line); border-radius:16px; padding:20px; margin:16px 0; box-shadow:0 5px 20px #24332608; }
+  h2 { font-size:18px; margin:0 0 14px; }
+  .patterns { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .pattern { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .pattern-head { padding:11px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .pattern-head strong { font-size:15px; }
+  .pattern-head small { color:var(--muted); }
+  .preview { height:190px; background:#f5f6f3; display:grid; place-items:center; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .preview img { width:100%; height:100%; object-fit:contain; display:none; }
+  .placeholder { color:#8a958c; font-size:13px; text-align:center; padding:12px; }
+  .upload { display:block; padding:12px; font-size:13px; }
+  input[type=file] { width:100%; font-size:12px; }
+  .note { color:var(--muted); font-size:13px; margin:12px 0 0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label.field { display:block; font-weight:600; font-size:13px; }
+  input[type=text], textarea, select { width:100%; margin-top:6px; border:1px solid var(--line); border-radius:9px; padding:10px 11px; font:inherit; background:white; color:var(--ink); }
+  textarea { min-height:88px; resize:vertical; }
+  .panels { columns:2; column-gap:22px; margin:0; padding-left:22px; }
+  .panels li { break-inside:avoid; margin:0 0 8px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button { border:0; border-radius:9px; padding:11px 16px; background:var(--accent); color:white; font-weight:700; cursor:pointer; }
+  button.secondary { background:#e9eee9; color:var(--ink); }
+  button:hover { filter:brightness(.96); }
+  #prompt { min-height:320px; font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+  .status { color:var(--accent); font-size:13px; min-height:20px; margin-top:8px; }
+  footer { color:var(--muted); font-size:12px; text-align:center; margin-top:20px; }
+  @media(max-width:700px) { .patterns,.grid { grid-template-columns:1fr; } .preview{height:220px} .panels{columns:1} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Seamless Pattern Mockup Prompt Studio</h1>
+  <p class="sub">Upload your own three pattern files, check the references, then build a reusable image-generation prompt.</p>
+</header>
 
+<section class="card">
+  <h2>1. Add your original seamless patterns</h2>
+  <div class="patterns">
+    <div class="pattern">
+      <div class="pattern-head"><strong>Pattern A</strong><small>Dark olive / cream flowers</small></div>
+      <div class="preview"><img id="imgA" alt="Pattern A preview"><span class="placeholder" id="emptyA">Your Pattern A preview will appear here</span></div>
+      <div class="upload"><input id="fileA" type="file" accept="image/*"></div>
+    </div>
+    <div class="pattern">
+      <div class="pattern-head"><strong>Pattern B</strong><small>Lime green / cream flowers</small></div>
+      <div class="preview"><img id="imgB" alt="Pattern B preview"><span class="placeholder" id="emptyB">Your Pattern B preview will appear here</span></div>
+      <div class="upload"><input id="fileB" type="file" accept="image/*"></div>
+    </div>
+    <div class="pattern">
+      <div class="pattern-head"><strong>Pattern C</strong><small>White / teal flowers</small></div>
+      <div class="preview"><img id="imgC" alt="Pattern C preview"><span class="placeholder" id="emptyC">Your Pattern C preview will appear here</span></div>
+      <div class="upload"><input id="fileC" type="file" accept="image/*"></div>
+    </div>
+  </div>
+  <p class="note">Files are previewed locally in your browser. This page does not upload them to a server or modify the original images.</p>
+</section>
+
+<section class="card">
+  <h2>2. Configure the mockup collage</h2>
+  <div class="grid">
+    <label class="field">Canvas format
+      <select id="format"><option>Portrait 4:5</option><option>Square 1:1</option><option>Portrait 3:4</option><option>Landscape 4:3</option></select>
+    </label>
+    <label class="field">Visual style
+      <select id="style"><option>Editorial lifestyle photography</option><option>Minimal luxury product photography</option><option>Warm artisan lifestyle photography</option><option>Bright modern commercial photography</option></select>
+    </label>
+    <label class="field">Lighting
+      <select id="lighting"><option>Soft natural daylight</option><option>Warm morning sunlight</option><option>Bright diffused studio light</option></select>
+    </label>
+    <label class="field">Gutters
+      <select id="gutters"><option>Thin white gutters</option><option>Very thin cream gutters</option><option>No visible gutters</option></select>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Collage panel plan</h2>
+  <ol class="panels">
+    <li>Woman in a puff-sleeve midi dress using Pattern A, bougainvillea wall.</li>
+    <li>Center title card with three pattern swatches and blank space on top; no text.</li>
+    <li>Woman in pajamas using Pattern C, sitting on a bed and holding a white mug.</li>
+    <li>Gift boxes wrapped in Patterns A, B and C with satin ribbons on a marble table.</li>
+    <li>Three cushions using Patterns A, B and C on a beige sofa.</li>
+    <li>Hand holding an iPhone case using Pattern B.</li>
+    <li>Tote bag using Pattern C on a woman's shoulder, café street.</li>
+    <li>Spiral notebooks using A and B, to-do pad using C, washi tape and a gold pen.</li>
+    <li>Ceramic mug using Pattern C on a breakfast tray.</li>
+    <li>Silk scarf using Pattern A styled on a woman.</li>
+    <li>Ceramic plates using Pattern C on a linen table.</li>
+  </ol>
+  <label class="field">Optional extra direction
+    <textarea id="extra" placeholder="Example: keep the overall palette calm and cohesive; use varied but balanced panel sizes."></textarea>
+  </label>
+</section>
+
+<section class="card">
+  <h2>4. Generate your prompt</h2>
+  <p class="note">Important: attach the three original pattern files as image references in your image-generation tool as well. This HTML page creates the prompt; it does not generate the photorealistic collage itself.</p>
+  <textarea id="prompt" spellcheck="false"></textarea>
+  <div class="actions">
+    <button id="generate">Generate / refresh prompt</button>
+    <button class="secondary" id="copy">Copy prompt</button>
+    <button class="secondary" id="download">Download prompt .txt</button>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</section>
+<footer>Single-file tool • Works locally in a modern browser • Ready to add to a GitHub repository</footer>
+</div>
+<script>
+const panelPlan = [
+"1. Woman in a puff-sleeve midi dress using Pattern A, bougainvillea wall.",
+"2. Center title card with three pattern swatches and blank space on top; no text.",
+"3. Woman in pajamas using Pattern C, sitting on a bed and holding a white mug.",
+"4. Gift boxes wrapped in Patterns A, B and C with satin ribbons on a marble table.",
+"5. Three cushions using Patterns A, B and C on a beige sofa.",
+"6. Hand holding an iPhone case using Pattern B.",
+"7. Tote bag using Pattern C on a woman's shoulder, café street.",
+"8. Spiral notebooks using A and B, to-do pad using C, washi tape and a gold pen.",
+"9. Ceramic mug using Pattern C on a breakfast tray.",
+"10. Silk scarf using Pattern A styled on a woman.",
+"11. Ceramic plates using Pattern C on a linen table."
+];
+const descriptions = {
+ A:"Pattern A: dark olive background with cream line flowers.",
+ B:"Pattern B: lime green background with cream line flowers.",
+ C:"Pattern C: white background with teal flowers."
+};
+["A","B","C"].forEach(key => {
+ document.getElementById("file"+key).addEventListener("change", e => {
+   const file=e.target.files && e.target.files[0]; if(!file) return;
+   const img=document.getElementById("img"+key);
+   const url=URL.createObjectURL(file);
+   img.src=url; img.style.display="block";
+   document.getElementById("empty"+key).style.display="none";
+ });
+});
+function buildPrompt(){
+ const format=document.getElementById("format").value;
+ const style=document.getElementById("style").value;
+ const lighting=document.getElementById("lighting").value;
+ const gutters=document.getElementById("gutters").value;
+ const extra=document.getElementById("extra").value.trim();
+ return `Create a photorealistic product mockup collage for a seamless pattern collection.
+Canvas: ${format}, arranged as an elegant multi-panel editorial collage with ${gutters}.
+
+PATTERN REFERENCES — CRITICAL:
+Use the three uploaded pattern reference images EXACTLY as provided:
+${descriptions.A}
+${descriptions.B}
+${descriptions.C}
+Do not redraw, reinterpret, recolor, simplify, distort, replace, or add motifs to any pattern. Preserve the original artwork, colours, motif shapes, spacing, and visual character. Apply each pattern as a realistic printed surface texture. The pattern must follow the perspective, folds, curvature, seams, lighting, and shadows of each product naturally. Keep motif scale consistent and believable across all products. Do not invent extra pattern elements.
+
+PANELS:
+${panelPlan.map(x=>"- "+x).join("\n")}
+
+PHOTOGRAPHIC DIRECTION:
+${lighting}; ${style}. Realistic materials and fabric folds, accurate product construction, natural contact shadows, believable perspective, carefully styled lifestyle scenes, cohesive colour grading, polished commercial art direction. Keep all panels visually balanced and separated by ${gutters}. The center swatch card must have three clearly visible swatches (A, B, C) and generous blank space at the top.
+
+OUTPUT RESTRICTIONS:
+No text, no lettering, no captions, no logos, no brand marks, no watermark. Do not create extra motifs. Do not change the supplied pattern artwork. Avoid blurry, melted, duplicated, or inconsistent products.
+${extra ? "\nADDITIONAL DIRECTION:\n"+extra : ""}
+
+REFERENCE MAPPING:
+Image reference A = Pattern A; Image reference B = Pattern B; Image reference C = Pattern C. Use the matching reference wherever the panel plan specifies A, B, or C.`;
+}
+function refresh(){document.getElementById("prompt").value=buildPrompt();document.getElementById("status").textContent="Prompt refreshed.";}
+document.getElementById("generate").addEventListener("click",refresh);
+document.getElementById("copy").addEventListener("click",async()=>{
+ const p=document.getElementById("prompt"); if(!p.value) refresh();
+ try {await navigator.clipboard.writeText(document.getElementById("prompt").value);document.getElementById("status").textContent="Prompt copied to clipboard.";}
+ catch(e){document.getElementById("prompt").select();document.execCommand("copy");document.getElementById("status").textContent="Prompt selected/copied. If needed, copy it manually.";}
+});
+document.getElementById("download").addEventListener("click",()=>{
+ if(!document.getElementById("prompt").value) refresh();
+ const blob=new Blob([document.getElementById("prompt").value],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="seamless-pattern-mockup-prompt.txt";a.click();URL.revokeObjectURL(a.href);
+ document.getElementById("status").textContent="Prompt text file prepared.";
+});
+refresh();
+</script>
+</body>
+</html>
